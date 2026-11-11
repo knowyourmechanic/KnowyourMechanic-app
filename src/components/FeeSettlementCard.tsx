@@ -1,7 +1,7 @@
 import { useEffect, useState, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { Loader2, AlertTriangle, CheckCircle2, IndianRupee, RefreshCw } from 'lucide-react';
-import { getMyGarageSettlement, createFeeSettlementOrder, isFeeSettlementEnabled, type GarageSettlement } from '../lib/data';
+import { getMyGarageSettlement, createFeeSettlementOrder, verifyFeeSettlement, isFeeSettlementEnabled, type GarageSettlement } from '../lib/data';
 import { openRazorpayCheckout } from '../lib/razorpay';
 import { errorMessage } from '../lib/errors';
 
@@ -67,7 +67,7 @@ export default function FeeSettlementCard({ garageId, garageName, reloadSignal, 
             if (order.nothingDue || !order.orderId) { await load(); setPaying(false); return; }
 
             const before = status?.outstanding ?? 0;
-            await openRazorpayCheckout({
+            const result = await openRazorpayCheckout({
                 keyId: order.keyId!,
                 orderId: order.orderId,
                 amount: order.amount!,
@@ -76,9 +76,20 @@ export default function FeeSettlementCard({ garageId, garageName, reloadSignal, 
                 description: garageName ? `Platform fees · ${garageName}` : 'Platform fee settlement',
             });
 
-            // Payment succeeded in the sheet — the webhook now clears the ledger.
+            // Payment succeeded in the sheet. Confirm it server-side right away
+            // (verifies the signature + capture and clears the ledger); the
+            // webhook is only a backup, so fall back to polling if this hiccups.
             setPaying(false);
             setConfirming(true);
+            try {
+                if (await verifyFeeSettlement(result.orderId, result.paymentId, result.signature)) {
+                    await load();
+                    setConfirming(false);
+                    setJustPaid(true);
+                    setTimeout(() => setJustPaid(false), 4000);
+                    return;
+                }
+            } catch { /* fall back to polling for the webhook */ }
             const cleared = await waitForClearance(before);
             setConfirming(false);
             if (cleared) { setJustPaid(true); setTimeout(() => setJustPaid(false), 4000); }

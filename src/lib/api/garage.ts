@@ -182,6 +182,14 @@ export async function createFeeSettlementOrder(garageId: string): Promise<FeeSet
     return invokeFunction('razorpay-create-order', { garageId });
 }
 
+// Confirms the payment right after Checkout returns success — server-verifies the
+// signature + capture and clears the ledger immediately, without waiting for the
+// webhook. Returns true once the fees are settled for this order.
+export async function verifyFeeSettlement(orderId: string, paymentId: string, signature: string): Promise<boolean> {
+    const res = await invokeFunction<{ settled?: boolean }>('razorpay-verify-payment', { orderId, paymentId, signature });
+    return !!res?.settled;
+}
+
 // ---- Garage service catalog (garage_services) ----
 export interface OfferedServiceRow {
     _id: string;

@@ -70,7 +70,20 @@ Deno.serve(async (req) => {
     .limit(1)
     .maybeSingle();
   if (open?.razorpay_order_id && Math.round(Number(open.amount) * 100) === amountPaise) {
-    return json(200, { orderId: open.razorpay_order_id, amount: amountPaise, currency: "INR", keyId });
+    // Only reuse if Razorpay still considers the order payable. A stored order
+    // can have a prior (failed/abandoned) attempt, or belong to an earlier set
+    // of keys — handing such an order to Checkout fails with "order is invalid".
+    // In that case mark our row failed and fall through to mint a fresh one.
+    const chk = await fetch(`https://api.razorpay.com/v1/orders/${open.razorpay_order_id}`, {
+      headers: { authorization: "Basic " + btoa(`${keyId}:${keySecret}`) },
+    });
+    const existing = await chk.json().catch(() => null);
+    if (chk.ok && existing?.status === "created") {
+      return json(200, { orderId: open.razorpay_order_id, amount: amountPaise, currency: "INR", keyId });
+    }
+    await admin.from("fee_settlements")
+      .update({ status: "failed" })
+      .eq("razorpay_order_id", open.razorpay_order_id);
   }
 
   // Create the Razorpay order (Orders API).
