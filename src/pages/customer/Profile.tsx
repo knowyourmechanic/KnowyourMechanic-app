@@ -6,6 +6,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import { getCustomerProfile, saveCustomerProfile } from '../../lib/data';
 import RoleSwitcher from '../../components/RoleSwitcher';
 import LanguagePicker from '../../components/LanguagePicker';
+import DeleteAccountSection from '../../components/DeleteAccountSection';
 import { useToast } from '../../components/Toast';
 import { useI18n } from '../../i18n';
 
@@ -180,6 +181,8 @@ export default function CustomerProfile() {
                 <LanguagePicker tone="card" />
 
                 <RoleSwitcher />
+
+                <DeleteAccountSection />
             </div>
         </div>
     );

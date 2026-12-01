@@ -237,6 +237,13 @@ export const en = {
     'profile.saved': 'Saved',
     'profile.saveFailed': "Couldn't save. Please try again.",
 
+    // account deletion
+    'account.delete': 'Delete account',
+    'account.deleteTitle': 'Delete your account?',
+    'account.deleteWarn': 'This permanently deletes your account and all your data — your profile, service records, reviews, and (for garages) your garage and its records. This cannot be undone.',
+    'account.deleteConfirm': 'Delete my account',
+    'account.deleting': 'Deleting…',
+
     // activity
     'activity.title': 'Activity',
     'activity.subtitle': 'Your service history',

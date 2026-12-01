@@ -13,6 +13,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import { getMyGarage, saveGarageBusinessInfo, saveGarageQr, getMyGarageQr, saveGaragePhoto } from '../../lib/data';
 import { compressImage } from '../../lib/image';
 import RoleSwitcher from '../../components/RoleSwitcher';
+import DeleteAccountSection from '../../components/DeleteAccountSection';
 import LanguagePicker from '../../components/LanguagePicker';
 import { errorMessage } from '../../lib/errors';
 import { useOwnerOnly } from '../../hooks/useOwnerOnly';
@@ -400,9 +401,10 @@ export default function GarageSettings() {
                 </motion.div>
             </div>
 
-            <div className="px-6 mt-4">
+            <div className="px-6 mt-4 space-y-4">
                 <LanguagePicker tone="card" />
                 <RoleSwitcher />
+                <DeleteAccountSection />
             </div>
         </div>
     );

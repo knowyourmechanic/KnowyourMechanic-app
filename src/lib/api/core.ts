@@ -37,3 +37,10 @@ export async function addMyRole(role: 'customer' | 'garage'): Promise<AppRole[]>
     return (data as AppRole[]) ?? [];
 }
 
+// Permanently deletes the signed-in user's account and all their data
+// (App Store / Play in-app account-deletion requirement). The caller must sign
+// out afterwards — the login no longer exists.
+export async function deleteMyAccount(): Promise<void> {
+    await invokeFunction('delete-account', {});
+}
+
