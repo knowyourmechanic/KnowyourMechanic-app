@@ -14,6 +14,7 @@ import { getMyGarage, saveGarageBusinessInfo, saveGarageQr, getMyGarageQr, saveG
 import { compressImage } from '../../lib/image';
 import RoleSwitcher from '../../components/RoleSwitcher';
 import DeleteAccountSection from '../../components/DeleteAccountSection';
+import LegalLinks from '../../components/LegalLinks';
 import LanguagePicker from '../../components/LanguagePicker';
 import { errorMessage } from '../../lib/errors';
 import { useOwnerOnly } from '../../hooks/useOwnerOnly';
@@ -405,6 +406,7 @@ export default function GarageSettings() {
                 <LanguagePicker tone="card" />
                 <RoleSwitcher />
                 <DeleteAccountSection />
+                <LegalLinks />
             </div>
         </div>
     );

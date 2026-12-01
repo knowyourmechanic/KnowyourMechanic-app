@@ -239,7 +239,24 @@ export default function AuthPage() {
 
                         <div className="mt-auto text-center py-6">
                             <p className="text-slate-400 dark:text-[var(--app-muted)] text-xs">
-                                By continuing, you agree to our Terms & Privacy Policy
+                                By continuing, you agree to our{' '}
+                                <a
+                                    href="https://knowyourmechanic.com/terms.html"
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="underline text-slate-500 dark:text-[var(--app-text)]"
+                                >
+                                    Terms
+                                </a>
+                                {' '}&amp;{' '}
+                                <a
+                                    href="https://knowyourmechanic.com/privacy.html"
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="underline text-slate-500 dark:text-[var(--app-text)]"
+                                >
+                                    Privacy Policy
+                                </a>
                             </p>
                         </div>
                     </motion.div>

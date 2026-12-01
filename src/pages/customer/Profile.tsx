@@ -7,6 +7,7 @@ import { getCustomerProfile, saveCustomerProfile } from '../../lib/data';
 import RoleSwitcher from '../../components/RoleSwitcher';
 import LanguagePicker from '../../components/LanguagePicker';
 import DeleteAccountSection from '../../components/DeleteAccountSection';
+import LegalLinks from '../../components/LegalLinks';
 import { useToast } from '../../components/Toast';
 import { useI18n } from '../../i18n';
 
@@ -183,6 +184,8 @@ export default function CustomerProfile() {
                 <RoleSwitcher />
 
                 <DeleteAccountSection />
+
+                <LegalLinks />
             </div>
         </div>
     );
